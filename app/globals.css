@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* `day:` variant, active when <html data-theme="day">. */
+@custom-variant day (&:where([data-theme="day"], [data-theme="day"] *));
+
+/* ------------------------------------------------------------------ */
+/* Theme palettes: "deep lake" night (default) and its day twin.       */
+/* Flat colours only; depth comes from layering, not gradients.        */
+/* ------------------------------------------------------------------ */
+:root {
+  --canvas: #0b1524;
+  --surface: #132238;
+  --raised: #1a2b42;
+  --fg: #e9e4d4;
+  --muted: #9aa6b8;
+  --accent: #e8b04b;
+  --on-accent: #0b1524;
+
+  /* Hero landscape */
+  --sky: #1c2f4a;
+  --ridge-far: #172840;
+  --ridge-mid: #132238;
+  --ridge-near: #0f1b2e;
+  --ridge-front: #0b1524;
+  --orb: #e9e4d4;
+  --fog: rgb(233 228 212 / 0.07);
+  --cloud: rgb(233 228 212 / 0.06);
+  --stars: 1;
+}
+
+[data-theme="day"] {
+  --canvas: #eef2f5;
+  --surface: #ffffff;
+  --raised: #e2e8ef;
+  --fg: #13233a;
+  --muted: #4a5a70;
+  --accent: #9a6212;
+  --on-accent: #ffffff;
+
+  --sky: #cfe0ec;
+  --ridge-far: #a8c1d6;
+  --ridge-mid: #86a3be;
+  --ridge-near: #5f7f9e;
+  --ridge-front: #eef2f5;
+  --orb: #f2b84b;
+  --fog: rgb(255 255 255 / 0.45);
+  --cloud: rgb(255 255 255 / 0.85);
+  --stars: 0;
+}
+
+/* Tokens as Tailwind classes: bg-canvas, text-fg, text-muted, bg-accent, border-fg/10 ... */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--canvas);
+  color: var(--fg);
+  color-scheme: dark;
+}
+
+html[data-theme="day"] {
+  color-scheme: light;
+}
+
+/* Arabic: its own typefaces, no letter-spacing (it breaks joined letters), no faux italics. */
+html[lang="ar"] {
+  --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-amiri), var(--font-plex-arabic), serif;
+  --font-mono: var(--font-plex-arabic), ui-sans-serif, sans-serif;
+}
+
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+html[lang="ar"] em {
+  font-style: normal;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
+/* Day/night switch: the new theme is revealed by a circle animated from JS. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Soft film grain over everything */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
