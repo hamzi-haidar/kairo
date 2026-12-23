@@ -1,0 +1,150 @@
+/* Ambient loops for the hero scene. Every loop starts and ends on its resting
+   state, so the global reduced-motion rule (which collapses animations to a
+   single 0.01ms run) leaves a still scene. */
+
+.twinkle {
+  animation: twinkle var(--tw-d, 8s) ease-in-out var(--tw-delay, 0s) infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--tw-o, 0.8);
+  }
+  50% {
+    opacity: calc(var(--tw-o, 0.8) * 0.2);
+  }
+}
+
+/* The sun/moon breathes very slightly. */
+.orbPulse {
+  animation: pulse 6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+/* Sun rays turn slowly. */
+.spin {
+  animation: spin 60s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Clouds cross the whole sky and loop. */
+.cloud {
+  animation: cloud var(--d, 80s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes cloud {
+  from {
+    transform: translate3d(-30vw, 0, 0);
+  }
+  to {
+    transform: translate3d(130vw, 0, 0);
+  }
+}
+
+/* A small flock crosses now and then, flapping. */
+.flock {
+  animation: flock 26s linear 2s infinite;
+}
+
+@keyframes flock {
+  0% {
+    transform: translate3d(-10vw, 4vh, 0);
+  }
+  45% {
+    transform: translate3d(115vw, -6vh, 0);
+  }
+  100% {
+    transform: translate3d(115vw, -6vh, 0);
+  }
+}
+
+.flap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flap var(--flap, 1s) ease-in-out infinite;
+}
+
+@keyframes flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(-0.6);
+  }
+}
+
+/* Fog banks slide sideways slowly. */
+.fog {
+  animation: fog var(--d, 36s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes fog {
+  from {
+    transform: translate3d(-5%, 0, 0);
+  }
+  to {
+    transform: translate3d(5%, 0, 0);
+  }
+}
+
+/* A single, rare shooting star. Invisible for most of its cycle. */
+.shooting {
+  animation: shooting 14s linear 5s infinite;
+  opacity: 0;
+}
+
+@keyframes shooting {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-28deg);
+  }
+  1.5% {
+    opacity: 1;
+  }
+  6% {
+    opacity: 0;
+    transform: translate3d(-34vw, 18vw, 0) rotate(-28deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-34vw, 18vw, 0) rotate(-28deg);
+  }
+}
+
+/* Scroll cue: a dot travelling down a hairline. */
+.cueDot {
+  animation: cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes cue {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(2.75rem);
+    opacity: 0;
+  }
+}
