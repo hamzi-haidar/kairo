@@ -25,7 +25,11 @@ export function StepIntentions({
     <div>
       <StepHeading id={headingId} focusRef={headingRef} title={copy.title} sub={copy.sub} />
 
-      <div role="group" aria-labelledby={headingId} className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+      <div
+        role="group"
+        aria-labelledby={headingId}
+        className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3"
+      >
         {INTENTION_IDS.map((id, i) => (
           <IntentionCard
             key={id}
@@ -42,7 +46,7 @@ export function StepIntentions({
       <motion.p
         key={count}
         aria-live="polite"
-        className="mt-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted"
+        className="mt-4 font-mono text-[11px] tracking-[0.25em] text-muted uppercase"
         initial={{ scale: 1.15, opacity: 0.4 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 500, damping: 15 }}
@@ -111,7 +115,11 @@ function IntentionCard({
           selected ? "bg-accent text-on-accent" : "bg-fg/6 text-muted group-hover:text-fg"
         }`}
         initial={false}
-        animate={reduce ? undefined : { rotate: selected ? [0, -18, 12, -6, 0] : 0, scale: selected ? 1.12 : 1 }}
+        animate={
+          reduce
+            ? undefined
+            : { rotate: selected ? [0, -18, 12, -6, 0] : 0, scale: selected ? 1.12 : 1 }
+        }
         transition={{ type: "spring", stiffness: 500, damping: 12 }}
       >
         <IntentionIcon id={id} className="size-5" />
@@ -127,12 +135,24 @@ function IntentionCard({
           selected ? "border-transparent bg-accent text-on-accent" : "border-fg/15 text-transparent"
         }`}
       >
-        <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          viewBox="0 0 16 16"
+          className="size-3.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <motion.path
             d="M3.5 8.5l3 3 6-7"
             initial={false}
             animate={{ pathLength: selected ? 1 : 0, opacity: selected ? 1 : 0 }}
-            transition={{ duration: reduce ? 0 : 0.35, ease: EASE, delay: selected && !reduce ? 0.08 : 0 }}
+            transition={{
+              duration: reduce ? 0 : 0.35,
+              ease: EASE,
+              delay: selected && !reduce ? 0.08 : 0,
+            }}
           />
         </svg>
       </span>

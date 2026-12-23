@@ -30,7 +30,10 @@ function Layer({
   const px = useTransform(pointer.x, (v) => v * -depth);
   const py = useTransform(pointer.y, (v) => v * -depth * 0.5);
   return (
-    <motion.div className="pointer-events-none absolute inset-0 will-change-transform" style={{ y }}>
+    <motion.div
+      className="pointer-events-none absolute inset-0 will-change-transform"
+      style={{ y }}
+    >
       <motion.div className={`absolute inset-0 ${className}`} style={{ x: px, y: py }}>
         {children}
       </motion.div>
@@ -62,7 +65,9 @@ function Stars() {
       })}
 
       {/* A rare shooting star. */}
-      <span className={`absolute end-[12%] top-[9%] block h-px w-[clamp(60px,9vw,160px)] origin-left bg-fg ${styles.shooting}`} />
+      <span
+        className={`absolute end-[12%] top-[9%] block h-px w-[clamp(60px,9vw,160px)] origin-left bg-fg ${styles.shooting}`}
+      />
     </div>
   );
 }
@@ -84,7 +89,16 @@ function Orb() {
         className={`absolute -inset-[45%] size-[190%] text-(--orb) opacity-0 transition-opacity duration-700 day:opacity-60 ${styles.spin}`}
       >
         {Array.from({ length: 12 }, (_, i) => (
-          <rect key={i} x="49" y="2" width="2" height="12" rx="1" fill="currentColor" transform={`rotate(${i * 30} 50 50)`} />
+          <rect
+            key={i}
+            x="49"
+            y="2"
+            width="2"
+            height="12"
+            rx="1"
+            fill="currentColor"
+            transform={`rotate(${i * 30} 50 50)`}
+          />
         ))}
       </svg>
     </div>
@@ -95,7 +109,14 @@ function Cloud({ cloud }: { cloud: (typeof CLOUDS)[number] }) {
   return (
     <div
       className={`absolute start-0 ${styles.cloud}`}
-      style={{ top: cloud.top, width: cloud.width, "--d": cloud.duration, "--delay": cloud.delay } as CSSProperties}
+      style={
+        {
+          top: cloud.top,
+          width: cloud.width,
+          "--d": cloud.duration,
+          "--delay": cloud.delay,
+        } as CSSProperties
+      }
     >
       <svg viewBox="0 0 200 70" className="w-full" style={{ scale: cloud.scale }}>
         <g fill="var(--cloud)">
@@ -136,8 +157,15 @@ function Birds() {
 
 function Ridge({ spec }: { spec: RidgeSpec }) {
   return (
-    <div className="absolute left-1/2 w-[max(calc(100%+4rem),980px)] -translate-x-1/2" style={{ top: `${spec.top}%` }}>
-      <svg viewBox={`0 0 ${RIDGE_W} ${RIDGE_H}`} preserveAspectRatio="xMidYMin meet" className="block h-auto w-full">
+    <div
+      className="absolute left-1/2 w-[max(calc(100%+4rem),980px)] -translate-x-1/2"
+      style={{ top: `${spec.top}%` }}
+    >
+      <svg
+        viewBox={`0 0 ${RIDGE_W} ${RIDGE_H}`}
+        preserveAspectRatio="xMidYMin meet"
+        className="block h-auto w-full"
+      >
         <path d={spec.path} fill={spec.color} />
       </svg>
       {/* Solid body below the silhouette so the ridge can rise without showing an edge. */}
@@ -163,7 +191,10 @@ export function Scene({ progress, pointer }: SceneProps) {
   const [far, mid, near, front] = RIDGES;
   const p = { progress, pointer };
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-(--sky) transition-colors duration-700">
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-(--sky) transition-colors duration-700"
+    >
       <Layer {...p} rise={-3} depth={2}>
         <Stars />
       </Layer>

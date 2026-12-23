@@ -29,7 +29,10 @@ export function Hero() {
   const onAnchor = useAnchorScroll();
 
   /* ---------------- Scroll ---------------- */
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
 
   // Gate for every positional transform: 0 with reduced motion, so only fades remain.
   // A motion value (not a conditional style) keeps server and client markup identical.
@@ -87,12 +90,21 @@ export function Hero() {
       : { ...SPRING_BOUNCY, delay, opacity: { duration: 0.5, delay } };
 
   return (
-    <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="relative h-[200svh] min-h-[100svh] bg-canvas">
+    <section
+      ref={sectionRef}
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative h-[200svh] min-h-[100svh] bg-canvas"
+    >
       <div className="sticky top-0 h-[100svh] min-h-[100svh] overflow-hidden">
         <Scene progress={fx} pointer={{ x: sx, y: sy }} />
 
         {/* Fades to the page colour as the hills rise, for a seamless hand-off. */}
-        <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-canvas" style={{ opacity: darkness }} />
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-canvas"
+          style={{ opacity: darkness }}
+        />
 
         {/* Headline block */}
         <div className="absolute inset-0 z-10 flex items-center justify-center px-5 pb-[16svh] sm:px-8 sm:pb-[14svh]">
@@ -110,7 +122,7 @@ export function Hero() {
             }}
           >
             <motion.p
-              className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-muted"
+              className="flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-muted uppercase"
               initial={{ opacity: 0, y: -30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={enter(0.1)}
@@ -149,7 +161,7 @@ export function Hero() {
             </h1>
 
             <motion.p
-              className="mt-6 max-w-[34ch] text-pretty text-[1.0625rem] leading-relaxed text-fg/80 sm:mt-8 sm:text-lg"
+              className="mt-6 max-w-[34ch] text-[1.0625rem] leading-relaxed text-pretty text-fg/80 sm:mt-8 sm:text-lg"
               initial={{ opacity: 0, x: -60 }}
               animate={{ opacity: 1, x: 0 }}
               transition={enter(AFTER_HEADLINE - 0.2)}
@@ -172,7 +184,16 @@ export function Hero() {
                   className={`group inline-flex items-center gap-2.5 rounded-full bg-fg px-7 py-3.5 text-[0.9375rem] font-medium text-canvas shadow-[0_6px_0_0_var(--accent)] transition-shadow hover:shadow-[0_3px_0_0_var(--accent)] ${FOCUS_RING}`}
                 >
                   {t.hero.begin}
-                  <svg aria-hidden viewBox="0 0 16 16" className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 16 16"
+                    className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
                   </svg>
                 </motion.a>
@@ -199,9 +220,13 @@ export function Hero() {
           transition={{ duration: DUR.slow, delay: AFTER_HEADLINE + 0.6, ease: EASE }}
         >
           <motion.div className="flex flex-col items-center gap-3" style={{ opacity: cueOpacity }}>
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted">{t.hero.scroll}</span>
+            <span className="font-mono text-[10px] tracking-[0.3em] text-muted uppercase">
+              {t.hero.scroll}
+            </span>
             <span className="relative block h-11 w-px bg-fg/20">
-              <span className={`absolute left-1/2 top-0 block size-[5px] -translate-x-1/2 rounded-full bg-accent ${styles.cueDot}`} />
+              <span
+                className={`absolute top-0 left-1/2 block size-[5px] -translate-x-1/2 rounded-full bg-accent ${styles.cueDot}`}
+              />
             </span>
           </motion.div>
         </motion.div>

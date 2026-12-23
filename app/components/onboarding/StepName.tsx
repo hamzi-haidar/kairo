@@ -57,7 +57,7 @@ export function StepName({
           enterKeyHint="next"
           maxLength={32}
           placeholder=" "
-          className="peer block h-[68px] w-full rounded-2xl border border-fg/15 bg-canvas px-5 pt-6 text-lg text-fg outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-transparent hover:border-fg/30 focus:border-accent focus:shadow-[0_4px_0_0_var(--accent)]"
+          className="peer block h-[68px] w-full rounded-2xl border border-fg/15 bg-canvas px-5 pt-6 text-lg text-fg transition-[border-color,box-shadow] duration-300 outline-none placeholder:text-transparent hover:border-fg/30 focus:border-accent focus:shadow-[0_4px_0_0_var(--accent)]"
         />
         <label
           htmlFor="kairo-name"
@@ -75,10 +75,25 @@ export function StepName({
               initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0, rotate: -180 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0, rotate: 180 }}
-              transition={reduce ? { duration: 0.2 } : { type: "spring", stiffness: 500, damping: 14 }}
+              transition={
+                reduce ? { duration: 0.2 } : { type: "spring", stiffness: 500, damping: 14 }
+              }
             >
-              <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-                <motion.path d="M3.5 8.5l3 3 6-7" initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.35, ease: EASE, delay: 0.1 }} />
+              <svg
+                viewBox="0 0 16 16"
+                className="size-3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <motion.path
+                  d="M3.5 8.5l3 3 6-7"
+                  initial={{ pathLength: reduce ? 1 : 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.35, ease: EASE, delay: 0.1 }}
+                />
               </svg>
             </motion.span>
           ) : null}
@@ -99,7 +114,7 @@ export function StepName({
             >
               {g.prefix}
               {locale === "ar" ? "،" : ","}{" "}
-              <span className="relative inline-block italic text-fg">
+              <span className="relative inline-block text-fg italic">
                 {pieces.map((ch, i) => (
                   <motion.span
                     key={`${i}-${ch}`}
@@ -112,7 +127,7 @@ export function StepName({
                   </motion.span>
                 ))}
                 <motion.span
-                  className="absolute -bottom-1 start-0 h-[3px] w-full origin-left rounded-full bg-accent rtl:origin-right"
+                  className="absolute start-0 -bottom-1 h-[3px] w-full origin-left rounded-full bg-accent rtl:origin-right"
                   initial={{ scaleX: reduce ? 1 : 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}

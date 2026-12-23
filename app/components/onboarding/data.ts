@@ -24,7 +24,14 @@ export const DEFAULT_CHOICES: Choices = {
 export const STEP_IDS = ["name", "intentions", "rhythm", "style", "done"] as const;
 export const LAST_STEP = STEP_IDS.length - 1;
 
-export const INTENTION_IDS: IntentionId[] = ["deep-work", "learning", "writing", "health", "side-project", "rest"];
+export const INTENTION_IDS: IntentionId[] = [
+  "deep-work",
+  "learning",
+  "writing",
+  "health",
+  "side-project",
+  "rest",
+];
 export const TIME_IDS: TimeId[] = ["morning", "afternoon", "night"];
 export const THEME_IDS: ThemeId[] = ["lamp", "lake", "pine"];
 

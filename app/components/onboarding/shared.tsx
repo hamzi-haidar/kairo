@@ -38,7 +38,7 @@ export function StepHeading({
         className="font-display text-[clamp(2rem,5.5vw,3.25rem)] leading-[1.05] tracking-[-0.02em] text-fg focus:outline-none"
       >
         {title.before}
-        <em className="italic text-accent">{title.em}</em>
+        <em className="text-accent italic">{title.em}</em>
         {title.after}
       </h3>
       {sub ? <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">{sub}</p> : null}

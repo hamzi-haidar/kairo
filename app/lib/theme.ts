@@ -18,7 +18,12 @@ export function readTheme(): Theme {
  * Switches theme with a circular reveal that grows from (x, y), using the
  * View Transitions API when the browser supports it.
  */
-export function switchTheme(next: Theme, origin: { x: number; y: number }, animate: boolean, onApplied: () => void) {
+export function switchTheme(
+  next: Theme,
+  origin: { x: number; y: number },
+  animate: boolean,
+  onApplied: () => void,
+) {
   const apply = () => {
     document.documentElement.dataset.theme = next;
     localStorage.setItem(THEME_STORAGE_KEY, next);
@@ -36,7 +41,11 @@ export function switchTheme(next: Theme, origin: { x: number; y: number }, anima
   transition.ready.then(() => {
     document.documentElement.animate(
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-      { duration: 950, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" },
+      {
+        duration: 950,
+        easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+        pseudoElement: "::view-transition-new(root)",
+      },
     );
   });
 }

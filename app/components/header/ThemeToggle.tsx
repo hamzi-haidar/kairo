@@ -20,7 +20,9 @@ export function ThemeToggle() {
   const toggle = (e: MouseEvent<HTMLButtonElement>) => {
     const next: Theme = theme === "night" ? "day" : "night";
     const r = e.currentTarget.getBoundingClientRect();
-    switchTheme(next, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, !reduce, () => setTheme(next));
+    switchTheme(next, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, !reduce, () =>
+      setTheme(next),
+    );
   };
 
   const isNight = theme === "night";

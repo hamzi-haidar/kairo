@@ -25,7 +25,8 @@ export const en = {
 
   story: {
     eyebrow: "What Kairo does",
-    statement: "Your day isn’t too short. It’s scattered. Kairo gathers it back into something whole.",
+    statement:
+      "Your day isn’t too short. It’s scattered. Kairo gathers it back into something whole.",
     chapters: [
       {
         label: "Plan",
@@ -45,9 +46,24 @@ export const en = {
     ] as { label: string; title: Accented; body: string }[],
     statsEyebrow: "After a month with Kairo",
     stats: [
-      { value: 2.4, decimals: 1, format: (n: string) => `${n}h`, label: "more deep work a week, on average" },
-      { value: 31, decimals: 0, format: (n: string) => `${n}%`, label: "fewer context switches by week three" },
-      { value: 9, decimals: 0, format: (n: string) => `${n} in 10`, label: "end the day knowing where it went" },
+      {
+        value: 2.4,
+        decimals: 1,
+        format: (n: string) => `${n}h`,
+        label: "more deep work a week, on average",
+      },
+      {
+        value: 31,
+        decimals: 0,
+        format: (n: string) => `${n}%`,
+        label: "fewer context switches by week three",
+      },
+      {
+        value: 9,
+        decimals: 0,
+        format: (n: string) => `${n} in 10`,
+        label: "end the day knowing where it went",
+      },
     ],
     cta: { before: "Let’s set ", em: "yours", after: " up." } as Accented,
     marquee: ["Plan", "Focus", "Reflect", "Rest", "Repeat"],
@@ -65,14 +81,29 @@ export const en = {
     seconds: (n: string) => `${n}s`,
     result: (n: string) => `You popped ${n}.`,
     verdicts: ["Distracted, but honest.", "Solid focus.", "Untouchable. Deep work mode."],
-    pings: ["New message", "3 likes", "Meeting moved", "Sale ends soon", "Quick question?", "Breaking news", "Update ready", "You were tagged"],
+    pings: [
+      "New message",
+      "3 likes",
+      "Meeting moved",
+      "Sale ends soon",
+      "Quick question?",
+      "Breaking news",
+      "Update ready",
+      "You were tagged",
+    ],
     pop: (text: string) => `Pop “${text}”`,
   },
 
   visuals: {
     tomorrow: "Tomorrow",
     planned: (h: string) => `${h}h planned`,
-    blocks: ["Deep work · launch notes", "Standup", "Lunch, away from screens", "Write · chapter two", "Inbox, once"],
+    blocks: [
+      "Deep work · launch notes",
+      "Standup",
+      "Lunch, away from screens",
+      "Write · chapter two",
+      "Inbox, once",
+    ],
     deepWork: "Deep work",
     resting: "Notifications resting",
     thisWeek: "This week",
@@ -99,7 +130,9 @@ export const en = {
     next: "Continue",
     finish: "Finish setup",
     joinList: (items: string[]) =>
-      items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`,
+      items.length <= 1
+        ? (items[0] ?? "")
+        : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`,
 
     name: {
       title: { before: "What should we ", em: "call", after: " you?" } as Accented,
@@ -122,7 +155,11 @@ export const en = {
         learning: { label: "Learning", phrase: "learning", blurb: "Books, courses, new skills." },
         writing: { label: "Writing", phrase: "writing", blurb: "Drafts that actually ship." },
         health: { label: "Health", phrase: "your health", blurb: "Move, stretch, breathe." },
-        "side-project": { label: "Side project", phrase: "your side project", blurb: "The thing you keep meaning to build." },
+        "side-project": {
+          label: "Side project",
+          phrase: "your side project",
+          blurb: "The thing you keep meaning to build.",
+        },
         rest: { label: "Rest", phrase: "rest", blurb: "Real breaks, zero guilt." },
       },
       none: "Nothing picked yet",
@@ -172,7 +209,8 @@ export const en = {
       edit: "Edit choices",
       start: "Start my first session",
       started: "Session starts now",
-      startedNote: (n: string) => `${n} minutes, on the clock. Phone face down. Go make something good.`,
+      startedNote: (n: string) =>
+        `${n} minutes, on the clock. Phone face down. Go make something good.`,
     },
   },
 

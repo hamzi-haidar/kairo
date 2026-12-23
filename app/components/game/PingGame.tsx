@@ -37,7 +37,12 @@ type Body = {
   my: MotionValue<number>;
 };
 
-type Burst = { id: number; x: number; y: number; sparks: { dx: number; dy: number; size: number }[] };
+type Burst = {
+  id: number;
+  x: number;
+  y: number;
+  sparks: { dx: number; dy: number; size: number }[];
+};
 
 const PING_W = 170;
 const PING_H = 46;
@@ -91,7 +96,13 @@ export function PingGame() {
 
   const spawn = (): Body => {
     const arena = arenaRef.current;
-    return createBody(nextId.current++, arena?.clientWidth ?? 600, arena?.clientHeight ?? 400, pingsRef.current, reduce);
+    return createBody(
+      nextId.current++,
+      arena?.clientWidth ?? 600,
+      arena?.clientHeight ?? 400,
+      pingsRef.current,
+      reduce,
+    );
   };
 
   const start = () => {
@@ -180,13 +191,22 @@ export function PingGame() {
   const title = t.game.title;
 
   return (
-    <section id="game" aria-labelledby="game-title" className="relative bg-canvas px-4 py-24 sm:px-8 sm:py-32">
+    <section
+      id="game"
+      aria-labelledby="game-title"
+      className="relative bg-canvas px-4 py-24 sm:px-8 sm:py-32"
+    >
       <div className="mx-auto max-w-5xl">
         <header className="text-center">
           <Reveal from="above" distance={40}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">{t.game.eyebrow}</p>
+            <p className="font-mono text-[11px] tracking-[0.25em] text-muted uppercase">
+              {t.game.eyebrow}
+            </p>
           </Reveal>
-          <h2 id="game-title" className="mt-5 font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-[-0.02em] text-fg">
+          <h2
+            id="game-title"
+            className="mt-5 font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-[-0.02em] text-fg"
+          >
             <AssembleText
               key={locale}
               text={`${title.before}${title.em}${title.after}`}
@@ -196,7 +216,9 @@ export function PingGame() {
             />
           </h2>
           <Reveal from="below" delay={0.2}>
-            <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-muted sm:text-base">{t.game.sub}</p>
+            <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-muted sm:text-base">
+              {t.game.sub}
+            </p>
           </Reveal>
         </header>
 
@@ -208,7 +230,7 @@ export function PingGame() {
             className="relative h-[26rem] overflow-hidden rounded-3xl border border-fg/10 bg-surface shadow-[0_10px_0_0_var(--raised)] sm:h-[32rem]"
           >
             {/* Score and clock */}
-            <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+            <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-4 font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
               <p aria-live="polite">
                 {t.game.score}{" "}
                 <motion.span
@@ -222,7 +244,10 @@ export function PingGame() {
                 </motion.span>
               </p>
               <p>
-                {t.game.time} <span className="text-base text-fg tabular-nums">{t.game.seconds(num(seconds))}</span>
+                {t.game.time}{" "}
+                <span className="text-base text-fg tabular-nums">
+                  {t.game.seconds(num(seconds))}
+                </span>
               </p>
             </div>
             <motion.div
@@ -245,7 +270,7 @@ export function PingGame() {
                       pop(b.id);
                     }
                   }}
-                  className={`absolute left-0 top-0 z-10 flex h-[46px] w-[170px] cursor-pointer items-center gap-2.5 rounded-2xl border border-fg/10 bg-canvas px-3 text-start text-[13px] text-fg shadow-[0_4px_0_0_var(--raised)] ${FOCUS_RING}`}
+                  className={`absolute top-0 left-0 z-10 flex h-[46px] w-[170px] cursor-pointer items-center gap-2.5 rounded-2xl border border-fg/10 bg-canvas px-3 text-start text-[13px] text-fg shadow-[0_4px_0_0_var(--raised)] ${FOCUS_RING}`}
                   style={{ x: b.mx, y: b.my }}
                   initial={{ scale: 0, rotate: -20 }}
                   animate={{ scale: 1, rotate: 0 }}
@@ -253,7 +278,10 @@ export function PingGame() {
                   whileHover={reduce ? undefined : { scale: 1.08 }}
                   transition={SPRING_BOUNCY}
                 >
-                  <span aria-hidden className="relative grid size-6 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
+                  <span
+                    aria-hidden
+                    className="relative grid size-6 shrink-0 place-items-center rounded-full bg-accent text-on-accent"
+                  >
                     <BellIcon />
                     <span className="absolute -end-0.5 -top-0.5 size-2 animate-ping rounded-full bg-accent" />
                   </span>
@@ -264,12 +292,22 @@ export function PingGame() {
 
             {/* Pop bursts */}
             {bursts.map((burst) => (
-              <div key={burst.id} aria-hidden className="pointer-events-none absolute left-0 top-0 z-10" style={{ transform: `translate(${burst.x}px, ${burst.y}px)` }}>
+              <div
+                key={burst.id}
+                aria-hidden
+                className="pointer-events-none absolute top-0 left-0 z-10"
+                style={{ transform: `translate(${burst.x}px, ${burst.y}px)` }}
+              >
                 {burst.sparks.map((s, i) => (
                   <motion.span
                     key={i}
                     className={`absolute rounded-full ${i % 3 === 0 ? "bg-fg" : "bg-accent"}`}
-                    style={{ width: s.size, height: s.size, marginLeft: -s.size / 2, marginTop: -s.size / 2 }}
+                    style={{
+                      width: s.size,
+                      height: s.size,
+                      marginLeft: -s.size / 2,
+                      marginTop: -s.size / 2,
+                    }}
                     initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
                     animate={{ x: s.dx, y: s.dy, scale: 0, opacity: 0 }}
                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -292,7 +330,12 @@ export function PingGame() {
                   {phase === "over" ? (
                     <div>
                       <p className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-none text-fg">
-                        <AssembleText key={`${locale}-${score}`} text={t.game.result(num(score))} trigger="mount" seed={score + 3} />
+                        <AssembleText
+                          key={`${locale}-${score}`}
+                          text={t.game.result(num(score))}
+                          trigger="mount"
+                          seed={score + 3}
+                        />
                       </p>
                       <motion.p
                         className="mt-3 text-muted"
@@ -340,7 +383,9 @@ function IdlePings() {
           key={text}
           className="flex items-center gap-2 rounded-2xl border border-fg/10 bg-canvas px-3 py-2 text-[13px] text-fg shadow-[0_4px_0_0_var(--raised)]"
           initial={{ scale: 0, rotate: -30 }}
-          animate={reduce ? { scale: 1, rotate: 0 } : { scale: 1, rotate: [-4, 4, -4], y: [0, -6, 0] }}
+          animate={
+            reduce ? { scale: 1, rotate: 0 } : { scale: 1, rotate: [-4, 4, -4], y: [0, -6, 0] }
+          }
           transition={{
             scale: { ...SPRING_BOUNCY, delay: i * 0.12 },
             rotate: { duration: 2 + i * 0.3, repeat: Infinity, ease: "easeInOut" },

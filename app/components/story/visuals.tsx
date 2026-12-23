@@ -50,10 +50,26 @@ export function TimelineVisual({ progress }: VisualProps) {
   return (
     <div className={CARD} aria-hidden="true">
       <svg viewBox={`0 0 ${VB} ${VB}`} className="h-full w-full" fill="none">
-        <text x={m.x(32)} y="48" textAnchor="start" className={LABEL} fill="var(--muted)" fontSize="13" letterSpacing="3">
+        <text
+          x={m.x(32)}
+          y="48"
+          textAnchor="start"
+          className={LABEL}
+          fill="var(--muted)"
+          fontSize="13"
+          letterSpacing="3"
+        >
           {t.visuals.tomorrow}
         </text>
-        <text x={m.x(368)} y="48" textAnchor="end" className={LABEL} fill="var(--accent)" fontSize="13" letterSpacing="2">
+        <text
+          x={m.x(368)}
+          y="48"
+          textAnchor="end"
+          className={LABEL}
+          fill="var(--accent)"
+          fontSize="13"
+          letterSpacing="2"
+        >
           {t.visuals.planned(num(6))}
         </text>
 
@@ -61,16 +77,36 @@ export function TimelineVisual({ progress }: VisualProps) {
           const y = TOP + i * PX_PER_HOUR;
           return (
             <g key={h}>
-              <text x={m.x(32)} y={y + 4} textAnchor="start" className={LABEL} fill="var(--muted)" fontSize="12">
+              <text
+                x={m.x(32)}
+                y={y + 4}
+                textAnchor="start"
+                className={LABEL}
+                fill="var(--muted)"
+                fontSize="12"
+              >
                 {num(h).padStart(2, num(0))}
               </text>
-              <line x1={m.x(70)} x2={m.x(368)} y1={y} y2={y} stroke="var(--fg)" strokeOpacity="0.08" />
+              <line
+                x1={m.x(70)}
+                x2={m.x(368)}
+                y1={y}
+                y2={y}
+                stroke="var(--fg)"
+                strokeOpacity="0.08"
+              />
             </g>
           );
         })}
 
         {BLOCKS.map((block, i) => (
-          <TimelineBlock key={i} block={block} label={t.visuals.blocks[i]} index={i} progress={progress} />
+          <TimelineBlock
+            key={i}
+            block={block}
+            label={t.visuals.blocks[i]}
+            index={i}
+            progress={progress}
+          />
         ))}
       </svg>
     </div>
@@ -92,7 +128,11 @@ function TimelineBlock({
   const start = index * 0.13;
   const end = start + 0.4;
   // Blocks fly in from the far side and land with an overshoot.
-  const x = useTransform(progress, [start, end - 0.08, end], [m.rtl ? -120 : 120, m.rtl ? 6 : -6, 0]);
+  const x = useTransform(
+    progress,
+    [start, end - 0.08, end],
+    [m.rtl ? -120 : 120, m.rtl ? 6 : -6, 0],
+  );
   const opacity = useTransform(progress, [start, start + 0.15], [0, 1]);
 
   const y = TOP + (block.from - 9) * PX_PER_HOUR + 2;
@@ -134,12 +174,20 @@ export function FocusVisual({ progress, animate = true }: VisualProps) {
     return `${num(remaining).padStart(2, num(0))}:${num(0)}${num(0)}`;
   });
   const ringBreathe = animate
-    ? { animate: { scale: [1, 1.025, 1] }, transition: { duration: 4, repeat: Infinity, ease: "easeInOut" as const } }
+    ? {
+        animate: { scale: [1, 1.025, 1] },
+        transition: { duration: 4, repeat: Infinity, ease: "easeInOut" as const },
+      }
     : {};
 
   return (
     <div className={CARD} aria-hidden="true">
-      <motion.svg viewBox="0 0 400 400" className="relative h-full w-full" fill="none" {...ringBreathe}>
+      <motion.svg
+        viewBox="0 0 400 400"
+        className="relative h-full w-full"
+        fill="none"
+        {...ringBreathe}
+      >
         {TICKS.map((i) => {
           const a = (i / TICKS.length) * Math.PI * 2;
           const r1 = i % 5 === 0 ? 166 : 172;
@@ -159,15 +207,38 @@ export function FocusVisual({ progress, animate = true }: VisualProps) {
           );
         })}
 
-        <circle cx="200" cy="200" r="140" stroke="var(--fg)" strokeOpacity="0.08" strokeWidth="14" />
+        <circle
+          cx="200"
+          cy="200"
+          r="140"
+          stroke="var(--fg)"
+          strokeOpacity="0.08"
+          strokeWidth="14"
+        />
         {/* In Arabic the ring fills counter-clockwise. */}
-        <g transform={dir === "rtl" ? "rotate(-90 200 200) scale(1 -1) translate(0 -400)" : "rotate(-90 200 200)"}>
-          <motion.circle cx="200" cy="200" r="140" stroke="var(--accent)" strokeWidth="14" strokeLinecap="round" style={{ pathLength }} />
+        <g
+          transform={
+            dir === "rtl"
+              ? "rotate(-90 200 200) scale(1 -1) translate(0 -400)"
+              : "rotate(-90 200 200)"
+          }
+        >
+          <motion.circle
+            cx="200"
+            cy="200"
+            r="140"
+            stroke="var(--accent)"
+            strokeWidth="14"
+            strokeLinecap="round"
+            style={{ pathLength }}
+          />
         </g>
       </motion.svg>
 
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted sm:text-[11px]">{t.visuals.deepWork}</span>
+        <span className="font-mono text-[10px] tracking-[0.25em] text-muted uppercase sm:text-[11px]">
+          {t.visuals.deepWork}
+        </span>
         <motion.span className="mt-1 font-display text-[clamp(2.5rem,8vw,4.5rem)] leading-none tracking-[-0.02em] text-fg tabular-nums md:text-[clamp(3rem,5vw,5rem)]">
           {time}
         </motion.span>
@@ -203,10 +274,26 @@ export function WeekVisual({ progress }: VisualProps) {
   return (
     <div className={CARD} aria-hidden="true">
       <svg viewBox={`0 0 ${VB} ${VB}`} className="h-full w-full" fill="none">
-        <text x={m.x(32)} y="48" textAnchor="start" className={LABEL} fill="var(--muted)" fontSize="13" letterSpacing="3">
+        <text
+          x={m.x(32)}
+          y="48"
+          textAnchor="start"
+          className={LABEL}
+          fill="var(--muted)"
+          fontSize="13"
+          letterSpacing="3"
+        >
           {t.visuals.thisWeek}
         </text>
-        <text x={m.x(32)} y="92" textAnchor="start" className="font-display" fill="var(--fg)" fontSize="40" letterSpacing="-0.8">
+        <text
+          x={m.x(32)}
+          y="92"
+          textAnchor="start"
+          className="font-display"
+          fill="var(--fg)"
+          fontSize="40"
+          letterSpacing="-0.8"
+        >
           {t.visuals.weekTotal(num(total, 1))}
         </text>
 
@@ -217,8 +304,24 @@ export function WeekVisual({ progress }: VisualProps) {
         ))}
 
         <motion.g style={{ opacity: extrasOpacity }}>
-          <line x1="32" x2="368" y1={avgY} y2={avgY} stroke="var(--muted)" strokeOpacity="0.5" strokeDasharray="3 6" />
-          <text x={m.x(368)} y={avgY - 8} textAnchor="end" className={LABEL} fill="var(--muted)" fontSize="11" letterSpacing="2">
+          <line
+            x1="32"
+            x2="368"
+            y1={avgY}
+            y2={avgY}
+            stroke="var(--muted)"
+            strokeOpacity="0.5"
+            strokeDasharray="3 6"
+          />
+          <text
+            x={m.x(368)}
+            y={avgY - 8}
+            textAnchor="end"
+            className={LABEL}
+            fill="var(--muted)"
+            fontSize="11"
+            letterSpacing="2"
+          >
             {t.visuals.avg}
           </text>
           <BestMarker label={t.visuals.best} />
@@ -232,11 +335,25 @@ function barX(i: number, mirror: (x: number, w?: number) => number) {
   return mirror(CHART_X + i * SLOT, BAR_W);
 }
 
-function WeekBar({ index, hours, day, progress }: { index: number; hours: number; day: string; progress: MotionValue<number> }) {
+function WeekBar({
+  index,
+  hours,
+  day,
+  progress,
+}: {
+  index: number;
+  hours: number;
+  day: string;
+  progress: MotionValue<number>;
+}) {
   const m = useMirror();
   const start = index * 0.07;
   // Bars overshoot and settle, like they bounced up.
-  const scaleY = useTransform(progress, [start, start + 0.3, start + 0.4, start + 0.45], [0, 1.15, 0.95, 1]);
+  const scaleY = useTransform(
+    progress,
+    [start, start + 0.3, start + 0.4, start + 0.45],
+    [0, 1.15, 0.95, 1],
+  );
   const h = (hours / MAX_H) * CHART_H;
   const x = barX(index, m.x);
   const isBest = index === BEST;
@@ -253,7 +370,14 @@ function WeekBar({ index, hours, day, progress }: { index: number; hours: number
         fillOpacity={isBest ? 1 : 0.35}
         style={{ scaleY, transformBox: "fill-box", transformOrigin: "50% 100%" }}
       />
-      <text x={x + BAR_W / 2} y={BASE_Y + 26} textAnchor="middle" className={LABEL} fill={isBest ? "var(--accent)" : "var(--muted)"} fontSize="12">
+      <text
+        x={x + BAR_W / 2}
+        y={BASE_Y + 26}
+        textAnchor="middle"
+        className={LABEL}
+        fill={isBest ? "var(--accent)" : "var(--muted)"}
+        fontSize="12"
+      >
         {day}
       </text>
     </g>

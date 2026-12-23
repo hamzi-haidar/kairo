@@ -41,7 +41,7 @@ export function CursorRing() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[70] -ml-4 -mt-4 size-8 rounded-full border-[1.5px] border-accent"
+      className="pointer-events-none fixed top-0 left-0 z-[70] -mt-4 -ml-4 size-8 rounded-full border-[1.5px] border-accent"
       style={{ x: sx, y: sy }}
       animate={{ scale: pressed ? 0.7 : hovering ? 1.8 : 1, opacity: hovering ? 0.9 : 0.55 }}
       transition={{ type: "spring", stiffness: 400, damping: 20 }}

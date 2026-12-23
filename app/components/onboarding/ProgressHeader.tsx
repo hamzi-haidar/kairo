@@ -14,7 +14,7 @@ export function ProgressHeader({ step }: { step: number }) {
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+      <div className="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.25em] text-muted uppercase">
         <p>
           {t.onboarding.step}{" "}
           <span className="relative inline-block min-w-[1ch] text-fg tabular-nums">
@@ -66,7 +66,11 @@ export function ProgressHeader({ step }: { step: number }) {
                 className="absolute inset-0 origin-left rounded-full bg-accent rtl:origin-right"
                 initial={false}
                 animate={{ scaleX: complete ? 1 : current ? 0.4 : 0, opacity: complete ? 1 : 0.6 }}
-                transition={reduce ? { duration: 0.2 } : { type: "spring", stiffness: 160, damping: 12, mass: 0.8 }}
+                transition={
+                  reduce
+                    ? { duration: 0.2 }
+                    : { type: "spring", stiffness: 160, damping: 12, mass: 0.8 }
+                }
               />
             </div>
           );
