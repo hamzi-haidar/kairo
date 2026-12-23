@@ -13,7 +13,7 @@ import { ar } from "./ar";
 import { en, type Dictionary } from "./en";
 
 export type Locale = "en" | "ar";
-export type Direction = "ltr" | "rtl";
+type Direction = "ltr" | "rtl";
 
 export const LOCALES: { id: Locale; label: string }[] = [
   { id: "en", label: "English" },

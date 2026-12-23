@@ -8,7 +8,6 @@ export const DUR = {
   slow: 1.2,
 } as const;
 
-export const SPRING = { type: "spring", stiffness: 120, damping: 20, mass: 0.6 } as const;
 export const SPRING_SOFT = { stiffness: 60, damping: 18, mass: 0.8 } as const;
 /** Lively spring with a visible overshoot, for things that should land with a bounce. */
 export const SPRING_BOUNCY = { type: "spring", stiffness: 260, damping: 14, mass: 0.8 } as const;

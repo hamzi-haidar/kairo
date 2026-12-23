@@ -2,7 +2,7 @@
 
 export type Theme = "day" | "night";
 
-export const THEME_STORAGE_KEY = "kairo-theme";
+const THEME_STORAGE_KEY = "kairo-theme";
 
 /**
  * Runs before first paint (inlined in the root layout) so the saved or
