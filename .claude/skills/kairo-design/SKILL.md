@@ -25,15 +25,15 @@ Mood: a layered mountain lake landscape by night (default) or day. Flat colours,
 
 CSS variables switch with `<html data-theme="day|night">`; Tailwind classes map to them:
 
-| Class | Night | Day | Use |
-|---|---|---|---|
-| `canvas` | #0b1524 | #eef2f5 | page background |
-| `surface` | #132238 | #ffffff | cards |
-| `raised` | #1a2b42 | #e2e8ef | offset shadows, inactive dots |
-| `fg` | #e9e4d4 | #13233a | primary text (use `fg/10` etc. for lines) |
-| `muted` | #9aa6b8 | #4a5a70 | secondary text |
-| `accent` | #e8b04b | #9a6212 | the ONE accent: CTAs, highlights, focus |
-| `on-accent` | #0b1524 | #ffffff | text on accent |
+| Class       | Night   | Day     | Use                                       |
+| ----------- | ------- | ------- | ----------------------------------------- |
+| `canvas`    | #0b1524 | #eef2f5 | page background                           |
+| `surface`   | #132238 | #ffffff | cards                                     |
+| `raised`    | #1a2b42 | #e2e8ef | offset shadows, inactive dots             |
+| `fg`        | #e9e4d4 | #13233a | primary text (use `fg/10` etc. for lines) |
+| `muted`     | #9aa6b8 | #4a5a70 | secondary text                            |
+| `accent`    | #e8b04b | #9a6212 | the ONE accent: CTAs, highlights, focus   |
+| `on-accent` | #0b1524 | #ffffff | text on accent                            |
 
 Landscape vars: `--sky`, `--ridge-far|mid|near|front`, `--orb`, `--fog`, `--cloud`, `--stars`. `day:` variant exists for day-only tweaks.
 Never use `white/…` or hardcoded hex in UI (exception: the in-app theme preview in the wizard, which is always dark).

@@ -46,7 +46,10 @@ export function Marquee({ items, speed = 3 }: { items: string[]; speed?: number 
 
   return (
     <div aria-hidden className="relative overflow-hidden py-6 sm:py-8" dir="ltr">
-      <motion.div className="flex w-max whitespace-nowrap" style={{ x: xPercent, skewX: reduce ? 0 : skewX }}>
+      <motion.div
+        className="flex w-max whitespace-nowrap"
+        style={{ x: xPercent, skewX: reduce ? 0 : skewX }}
+      >
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0">
             {row.map((word, i) => (
@@ -54,7 +57,11 @@ export function Marquee({ items, speed = 3 }: { items: string[]; speed?: number 
                 key={`${copy}-${i}`}
                 className="flex items-center gap-[0.5em] pe-[0.5em] font-display text-[clamp(3rem,9vw,8rem)] leading-none tracking-[-0.02em] text-fg"
               >
-                <span className={i % 2 ? "text-transparent [-webkit-text-stroke:1px_var(--fg)]" : ""}>{word}</span>
+                <span
+                  className={i % 2 ? "text-transparent [-webkit-text-stroke:1px_var(--fg)]" : ""}
+                >
+                  {word}
+                </span>
                 <span className="inline-block size-[0.18em] rounded-full bg-accent" />
               </span>
             ))}

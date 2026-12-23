@@ -56,7 +56,12 @@ export function Sky({ time }: { time: TimeId }) {
             style={{ left: `${star.x}%`, top: `${star.y}%`, width: star.s, height: star.s }}
             initial={false}
             animate={{ opacity: time === "night" ? star.o : 0, scale: time === "night" ? 1 : 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 12, delay: reduce ? 0 : (i % 7) * 0.05 }}
+            transition={{
+              type: "spring",
+              stiffness: 300,
+              damping: 12,
+              delay: reduce ? 0 : (i % 7) * 0.05,
+            }}
           />
         ))}
       </div>
@@ -69,11 +74,14 @@ export function Sky({ time }: { time: TimeId }) {
         transition={
           reduce
             ? { duration: 0 }
-            : { x: { duration: 1.1, ease: EASE_IN_OUT }, y: { type: "spring", stiffness: 70, damping: 9, mass: 1 } }
+            : {
+                x: { duration: 1.1, ease: EASE_IN_OUT },
+                y: { type: "spring", stiffness: 70, damping: 9, mass: 1 },
+              }
         }
       >
         <motion.div
-          className="absolute left-0 top-0 size-10 -translate-x-1/2 -translate-y-1/2 rounded-full sm:size-12"
+          className="absolute top-0 left-0 size-10 -translate-x-1/2 -translate-y-1/2 rounded-full sm:size-12"
           initial={false}
           animate={{ backgroundColor: orb.color, scale: orb.size }}
           transition={{ duration: reduce ? 0.3 : 0.9, ease: EASE }}
@@ -81,9 +89,23 @@ export function Sky({ time }: { time: TimeId }) {
       </motion.div>
 
       {/* hills */}
-      <svg className="absolute inset-x-0 bottom-0 h-[42%] w-full" viewBox="0 0 400 80" preserveAspectRatio="none">
-        <motion.path d="M0 44 C 60 20, 120 22, 180 40 S 300 18, 400 34 L 400 80 L 0 80 Z" initial={false} animate={{ fill: HILLS[time][0] }} transition={fade} />
-        <motion.path d="M0 62 C 80 44, 150 50, 220 60 S 340 46, 400 56 L 400 80 L 0 80 Z" initial={false} animate={{ fill: HILLS[time][1] }} transition={fade} />
+      <svg
+        className="absolute inset-x-0 bottom-0 h-[42%] w-full"
+        viewBox="0 0 400 80"
+        preserveAspectRatio="none"
+      >
+        <motion.path
+          d="M0 44 C 60 20, 120 22, 180 40 S 300 18, 400 34 L 400 80 L 0 80 Z"
+          initial={false}
+          animate={{ fill: HILLS[time][0] }}
+          transition={fade}
+        />
+        <motion.path
+          d="M0 62 C 80 44, 150 50, 220 60 S 340 46, 400 56 L 400 80 L 0 80 Z"
+          initial={false}
+          animate={{ fill: HILLS[time][1] }}
+          transition={fade}
+        />
       </svg>
 
       {/* a window light at night: someone else focusing too */}

@@ -41,14 +41,23 @@ export function StepStyle({
                       active ? "border-transparent" : "border-fg/10 hover:border-fg/25"
                     }`}
                   >
-                    <input type="radio" name="kairo-theme" value={id} checked={active} onChange={() => onTheme(id)} className="sr-only" />
+                    <input
+                      type="radio"
+                      name="kairo-theme"
+                      value={id}
+                      checked={active}
+                      onChange={() => onTheme(id)}
+                      className="sr-only"
+                    />
                     {active ? (
                       <motion.span
                         layoutId="theme-indicator"
                         aria-hidden
                         className="absolute -inset-px -z-10 rounded-2xl border-2 bg-fg/5"
                         style={{ borderColor: theme.colors[0] }}
-                        transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 22 }}
+                        transition={
+                          reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 22 }
+                        }
                       />
                     ) : null}
                     {/* Swatch: three flat slices of the theme. */}
@@ -57,16 +66,31 @@ export function StepStyle({
                       className="relative size-9 shrink-0 overflow-hidden rounded-full"
                       style={{ backgroundColor: theme.colors[1] }}
                       initial={false}
-                      animate={reduce ? undefined : { scale: active ? 1.15 : 1, rotate: active ? 180 : 0 }}
+                      animate={
+                        reduce ? undefined : { scale: active ? 1.15 : 1, rotate: active ? 180 : 0 }
+                      }
                       transition={{ type: "spring", stiffness: 260, damping: 12 }}
                     >
-                      <span className="absolute inset-y-0 start-0 w-1/2" style={{ backgroundColor: theme.colors[0] }} />
-                      <span className="absolute inset-x-0 bottom-0 h-1/2" style={{ backgroundColor: theme.colors[2] }} />
-                      <span className="absolute inset-[30%] rounded-full" style={{ backgroundColor: theme.surface }} />
+                      <span
+                        className="absolute inset-y-0 start-0 w-1/2"
+                        style={{ backgroundColor: theme.colors[0] }}
+                      />
+                      <span
+                        className="absolute inset-x-0 bottom-0 h-1/2"
+                        style={{ backgroundColor: theme.colors[2] }}
+                      />
+                      <span
+                        className="absolute inset-[30%] rounded-full"
+                        style={{ backgroundColor: theme.surface }}
+                      />
                     </motion.span>
                     <span className="flex flex-col">
-                      <span className={`text-sm font-medium ${active ? "text-fg" : "text-muted"}`}>{copy.themes[id].label}</span>
-                      <span className="hidden text-[13px] text-muted sm:block">{copy.themes[id].blurb}</span>
+                      <span className={`text-sm font-medium ${active ? "text-fg" : "text-muted"}`}>
+                        {copy.themes[id].label}
+                      </span>
+                      <span className="hidden text-[13px] text-muted sm:block">
+                        {copy.themes[id].blurb}
+                      </span>
                     </span>
                   </motion.label>
                 );
@@ -90,7 +114,9 @@ function ThemePreview({ choices }: { choices: Choices }) {
   const [a, , c] = theme.colors;
   const tr = { duration: reduce ? 0.2 : 0.6, ease: EASE };
   const firstIntention = choices.intentions[0];
-  const intention = firstIntention ? t.onboarding.intentions.items[firstIntention].label : t.onboarding.intentions.items["deep-work"].label;
+  const intention = firstIntention
+    ? t.onboarding.intentions.items[firstIntention].label
+    : t.onboarding.intentions.items["deep-work"].label;
   const name = choices.name.trim() || copy.you;
   const R = 42;
   const C = 2 * Math.PI * R;
@@ -106,13 +132,27 @@ function ThemePreview({ choices }: { choices: Choices }) {
         transition={tr}
       >
         <div aria-hidden className="relative flex items-center justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#9aa6b8]">{copy.nowFocusing}</span>
-          <motion.span className="size-2 animate-pulse rounded-full" initial={false} animate={{ backgroundColor: a }} transition={tr} />
+          <span className="font-mono text-[10px] tracking-[0.25em] text-[#9aa6b8] uppercase">
+            {copy.nowFocusing}
+          </span>
+          <motion.span
+            className="size-2 animate-pulse rounded-full"
+            initial={false}
+            animate={{ backgroundColor: a }}
+            transition={tr}
+          />
         </div>
 
         <div aria-hidden className="relative mt-4 flex items-center gap-5">
           <svg viewBox="0 0 100 100" className="size-24 shrink-0 -rotate-90">
-            <circle cx="50" cy="50" r={R} fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="7" />
+            <circle
+              cx="50"
+              cy="50"
+              r={R}
+              fill="none"
+              stroke="rgb(255 255 255 / 0.1)"
+              strokeWidth="7"
+            />
             <motion.circle
               key={choices.theme}
               cx="50"
@@ -128,7 +168,7 @@ function ThemePreview({ choices }: { choices: Choices }) {
             />
           </svg>
           <div className="min-w-0">
-            <p className="font-display text-4xl leading-none tabular-nums text-[#e9e4d4]">
+            <p className="font-display text-4xl leading-none text-[#e9e4d4] tabular-nums">
               {num(choices.length)}:{num(0)}
               {num(0)}
             </p>

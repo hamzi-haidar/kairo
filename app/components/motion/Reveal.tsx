@@ -58,7 +58,12 @@ export function Reveal({
         reduce
           ? { duration: DUR.base }
           : bounce
-            ? { ...SPRING_BOUNCY, delay, opacity: { duration: 0.4, delay }, filter: { duration: 0.5, delay } }
+            ? {
+                ...SPRING_BOUNCY,
+                delay,
+                opacity: { duration: 0.4, delay },
+                filter: { duration: 0.5, delay },
+              }
             : { duration: DUR.slow, ease: EASE, delay }
       }
     >

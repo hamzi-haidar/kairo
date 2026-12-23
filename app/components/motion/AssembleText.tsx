@@ -57,7 +57,12 @@ export function AssembleText({
         if (!byLetter) {
           // Words arrive alternately from either side.
           const from = (wi % 2 === 0 ? -1 : 1) * side;
-          return tidy({ x: from * (180 + rand() * 220), y: (rand() - 0.5) * 160, r: from * (8 + rand() * 14), s: 0.6 });
+          return tidy({
+            x: from * (180 + rand() * 220),
+            y: (rand() - 0.5) * 160,
+            r: from * (8 + rand() * 14),
+            s: 0.6,
+          });
         }
         const angle = rand() * Math.PI * 2;
         const dist = 90 + rand() * 260;
@@ -89,7 +94,14 @@ export function AssembleText({
       filter: "blur(0px)",
       transition: reduce
         ? { duration: 0.5 }
-        : { type: "spring", stiffness: 120, damping: 13, mass: 0.9, opacity: { duration: 0.35 }, filter: { duration: 0.6 } },
+        : {
+            type: "spring",
+            stiffness: 120,
+            damping: 13,
+            mass: 0.9,
+            opacity: { duration: 0.35 },
+            filter: { duration: 0.6 },
+          },
     },
   };
 
@@ -104,9 +116,16 @@ export function AssembleText({
       <motion.span aria-hidden key={locale} variants={container} initial="hidden" {...play}>
         {words.map((word, wi) => (
           <Fragment key={wi}>
-            <span className={`inline-block whitespace-nowrap ${wi === accentWord ? accentClassName : ""}`}>
+            <span
+              className={`inline-block whitespace-nowrap ${wi === accentWord ? accentClassName : ""}`}
+            >
               {(byLetter ? Array.from(word) : [word]).map((ch, ci) => (
-                <motion.span key={ci} className="inline-block" custom={offsets[wi][ci]} variants={piece}>
+                <motion.span
+                  key={ci}
+                  className="inline-block"
+                  custom={offsets[wi][ci]}
+                  variants={piece}
+                >
                   {ch}
                 </motion.span>
               ))}

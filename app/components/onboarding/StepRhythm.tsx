@@ -1,6 +1,13 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useSpring, useTransform } from "motion/react";
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import { useEffect } from "react";
 import { useI18n } from "@/app/lib/i18n";
 import { EASE } from "@/app/lib/motion";
@@ -45,28 +52,46 @@ export function StepRhythm({
                 <label
                   key={id}
                   className={`relative isolate flex cursor-pointer flex-col items-center gap-1 rounded-2xl border px-2 py-3 text-center transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-accent sm:flex-row sm:gap-3 sm:px-4 sm:text-start ${
-                    active ? "border-transparent text-fg" : "border-fg/10 text-muted hover:border-fg/25 hover:text-fg"
+                    active
+                      ? "border-transparent text-fg"
+                      : "border-fg/10 text-muted hover:border-fg/25 hover:text-fg"
                   }`}
                 >
-                  <input type="radio" name="kairo-time" value={id} checked={active} onChange={() => onTime(id)} className="sr-only" />
+                  <input
+                    type="radio"
+                    name="kairo-time"
+                    value={id}
+                    checked={active}
+                    onChange={() => onTime(id)}
+                    className="sr-only"
+                  />
                   {active ? (
                     <motion.span
                       layoutId="time-pill"
                       aria-hidden
                       className="absolute inset-0 -z-10 rounded-2xl bg-accent/14 ring-2 ring-accent"
-                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 22 }}
+                      transition={
+                        reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 22 }
+                      }
                     />
                   ) : null}
                   <motion.span
                     initial={false}
-                    animate={reduce ? undefined : { rotate: active ? 360 : 0, scale: active ? 1.2 : 1 }}
+                    animate={
+                      reduce ? undefined : { rotate: active ? 360 : 0, scale: active ? 1.2 : 1 }
+                    }
                     transition={{ type: "spring", stiffness: 200, damping: 14 }}
                   >
-                    <TimeIcon id={id} className={`size-5 shrink-0 ${active ? "text-accent" : ""}`} />
+                    <TimeIcon
+                      id={id}
+                      className={`size-5 shrink-0 ${active ? "text-accent" : ""}`}
+                    />
                   </motion.span>
                   <span className="flex flex-col">
                     <span className="text-sm font-medium">{copy.times[id].label}</span>
-                    <span className="hidden font-mono text-[10px] uppercase tracking-[0.15em] text-muted sm:block">{copy.times[id].window}</span>
+                    <span className="hidden font-mono text-[10px] tracking-[0.15em] text-muted uppercase sm:block">
+                      {copy.times[id].window}
+                    </span>
                   </span>
                 </label>
               );
@@ -86,7 +111,9 @@ function LengthSlider({ value, onChange }: { value: number; onChange: (n: number
   const reduce = useReducedMotion();
   const pct = ((value - LENGTH_MIN) / (LENGTH_MAX - LENGTH_MIN)) * 100;
   const mood = copy.moods[lengthMood(value)];
-  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 400, damping: 22 };
+  const spring = reduce
+    ? { duration: 0 }
+    : { type: "spring" as const, stiffness: 400, damping: 22 };
 
   return (
     <div className="mt-8">
@@ -119,9 +146,17 @@ function LengthSlider({ value, onChange }: { value: number; onChange: (n: number
       <div className="group relative mt-5 h-8">
         {/* Visual track, inset by half the thumb so it lines up with the native input.
             Mirrored in Arabic, where the native range input runs right to left. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-[14px] top-1/2 h-2 -translate-y-1/2 rtl:-scale-x-100">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-[14px] top-1/2 h-2 -translate-y-1/2 rtl:-scale-x-100"
+        >
           <div className="absolute inset-0 rounded-full bg-fg/10" />
-          <motion.div className="absolute inset-0 origin-left rounded-full bg-accent" initial={false} animate={{ scaleX: pct / 100 }} transition={spring} />
+          <motion.div
+            className="absolute inset-0 origin-left rounded-full bg-accent"
+            initial={false}
+            animate={{ scaleX: pct / 100 }}
+            transition={spring}
+          />
           {[40, 55, 70, 85].map((m) => (
             <span
               key={m}
@@ -129,8 +164,13 @@ function LengthSlider({ value, onChange }: { value: number; onChange: (n: number
               style={{ left: `${((m - LENGTH_MIN) / (LENGTH_MAX - LENGTH_MIN)) * 100}%` }}
             />
           ))}
-          <motion.div className="absolute inset-0" initial={false} animate={{ x: `${pct}%` }} transition={spring}>
-            <span className="absolute left-0 top-1/2 block size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-accent bg-canvas shadow-[0_3px_0_0_var(--raised)] transition-[scale] duration-200 group-hover:scale-110 group-active:scale-125 group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:outline-offset-4 group-has-[:focus-visible]:outline-accent" />
+          <motion.div
+            className="absolute inset-0"
+            initial={false}
+            animate={{ x: `${pct}%` }}
+            transition={spring}
+          >
+            <span className="absolute top-1/2 left-0 block size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-accent bg-canvas shadow-[0_3px_0_0_var(--raised)] transition-[scale] duration-200 group-hover:scale-110 group-active:scale-125 group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:outline-offset-4 group-has-[:focus-visible]:outline-accent" />
           </motion.div>
         </div>
 
@@ -147,7 +187,10 @@ function LengthSlider({ value, onChange }: { value: number; onChange: (n: number
         />
       </div>
 
-      <div aria-hidden className="mt-1 flex justify-between px-[2px] font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+      <div
+        aria-hidden
+        className="mt-1 flex justify-between px-[2px] font-mono text-[10px] tracking-[0.2em] text-muted uppercase"
+      >
         <span>
           {num(LENGTH_MIN)} {copy.min}
         </span>

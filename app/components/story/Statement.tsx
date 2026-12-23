@@ -62,7 +62,7 @@ function Word({
 
   return (
     <motion.span
-      className={`inline-block ${accent ? "italic text-accent" : ""}`}
+      className={`inline-block ${accent ? "text-accent italic" : ""}`}
       style={reduce ? { opacity } : { opacity, y, rotate }}
     >
       {text}

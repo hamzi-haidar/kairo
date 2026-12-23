@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
 import { useI18n } from "@/app/lib/i18n";
 import { Reveal, type RevealFrom } from "../motion/Reveal";
 import { Tilt } from "../motion/Tilt";
@@ -31,7 +38,15 @@ export function Stats() {
   );
 }
 
-function CountUp({ to, decimals, format }: { to: number; decimals: number; format: (n: string) => string }) {
+function CountUp({
+  to,
+  decimals,
+  format,
+}: {
+  to: number;
+  decimals: number;
+  format: (n: string) => string;
+}) {
   const { num } = useI18n();
   const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);

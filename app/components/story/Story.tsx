@@ -29,9 +29,9 @@ export function Story() {
   return (
     <section id="story" aria-labelledby={TITLE_ID} className="relative isolate bg-canvas">
       {/* Opening statement */}
-      <div className="px-6 pb-[18svh] pt-[22svh] sm:px-10">
+      <div className="px-6 pt-[22svh] pb-[18svh] sm:px-10">
         <Reveal from="above" distance={40}>
-          <p className="mb-8 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-muted md:mb-12">
+          <p className="mb-8 text-center font-mono text-[11px] tracking-[0.25em] text-muted uppercase md:mb-12">
             {t.story.eyebrow}
           </p>
         </Reveal>
@@ -47,9 +47,11 @@ export function Story() {
       </div>
 
       {/* Proof + hand-off to onboarding */}
-      <div className="mx-auto w-full max-w-7xl px-6 pb-[16svh] pt-[14svh] sm:px-10 2xl:max-w-[100rem]">
+      <div className="mx-auto w-full max-w-7xl px-6 pt-[14svh] pb-[16svh] sm:px-10 2xl:max-w-[100rem]">
         <Reveal from="start" distance={60}>
-          <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.25em] text-muted md:mb-10">{t.story.statsEyebrow}</p>
+          <p className="mb-8 font-mono text-[11px] tracking-[0.25em] text-muted uppercase md:mb-10">
+            {t.story.statsEyebrow}
+          </p>
         </Reveal>
         <Stats key={locale} />
 
@@ -72,7 +74,13 @@ export function Story() {
                 className="flex size-14 animate-bounce items-center justify-center rounded-full bg-accent text-on-accent shadow-[0_5px_0_0_var(--raised)]"
               >
                 <svg viewBox="0 0 16 16" className="size-5" fill="none">
-                  <path d="M8 3v10m0 0 4-4m-4 4-4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M8 3v10m0 0 4-4m-4 4-4-4"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </span>
             </Magnetic>

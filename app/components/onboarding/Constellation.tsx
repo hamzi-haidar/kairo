@@ -65,7 +65,12 @@ export function Constellation({ colors }: { colors: [string, string, string] }) 
   const origin = { transformOrigin: `${CX}px ${CY}px`, transformBox: "view-box" as const };
 
   return (
-    <svg aria-hidden viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="pointer-events-none h-36 w-full overflow-visible sm:h-44">
+    <svg
+      aria-hidden
+      viewBox={`0 0 ${W} ${H}`}
+      preserveAspectRatio="xMidYMid meet"
+      className="pointer-events-none h-36 w-full overflow-visible sm:h-44"
+    >
       {/* shockwave rings */}
       {!reduce
         ? [0, 0.18, 0.36].map((d, i) => (
@@ -125,7 +130,9 @@ export function Constellation({ colors }: { colors: [string, string, string] }) 
         style={origin}
         initial={reduce ? false : { scale: 0, rotate: -180, opacity: 0 }}
         animate={{ scale: 1, rotate: 0, opacity: 1 }}
-        transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 180, damping: 8, delay: 0.15 }}
+        transition={
+          reduce ? { duration: 0 } : { type: "spring", stiffness: 180, damping: 8, delay: 0.15 }
+        }
       />
     </svg>
   );

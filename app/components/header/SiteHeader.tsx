@@ -66,7 +66,10 @@ export function SiteHeader() {
               className={`group inline-flex items-baseline gap-[3px] rounded-sm font-display text-[1.75rem] leading-none tracking-[-0.02em] text-fg ${FOCUS_RING}`}
             >
               kairo
-              <span aria-hidden className="inline-block size-[6px] -translate-y-px rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
+              <span
+                aria-hidden
+                className="inline-block size-[6px] -translate-y-px rounded-full bg-accent transition-transform duration-300 group-hover:scale-150"
+              />
             </a>
           </Magnetic>
 
@@ -74,7 +77,7 @@ export function SiteHeader() {
             <a
               href="#onboarding"
               onClick={onAnchor}
-              className={`hidden rounded-full px-3 py-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted transition-colors hover:text-fg md:inline-block ${FOCUS_RING}`}
+              className={`hidden rounded-full px-3 py-2 font-mono text-[11px] tracking-[0.25em] text-muted uppercase transition-colors hover:text-fg md:inline-block ${FOCUS_RING}`}
             >
               {t.header.skip}
             </a>
@@ -82,7 +85,11 @@ export function SiteHeader() {
             <ThemeToggle />
           </div>
         </nav>
-        <motion.div aria-hidden className="h-[2px] origin-left bg-accent rtl:origin-right" style={{ scaleX: progress }} />
+        <motion.div
+          aria-hidden
+          className="h-[2px] origin-left bg-accent rtl:origin-right"
+          style={{ scaleX: progress }}
+        />
       </motion.header>
     </>
   );
